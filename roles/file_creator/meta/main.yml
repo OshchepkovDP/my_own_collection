@@ -1,0 +1,9 @@
+---
+galaxy_info:
+  author: OshchepkovDP
+  description: Role to create files using file_creator module
+  license: MIT
+  min_ansible_version: "2.10"
+  namespace: my_own_namespace
+  role_name: file_creator
+dependencies: []

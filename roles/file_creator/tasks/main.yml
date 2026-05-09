@@ -1,0 +1,5 @@
+---
+- name: Create file using file_creator module
+  my_own_namespace.yandex_cloud_elk.file_creator:
+    path: "{{ file_creator_path }}"
+    content: "{{ file_creator_content }}"
