@@ -28,7 +28,7 @@ author:
 
 EXAMPLES = r'''
 - name: Create a test file
-  my_namespace.my_collection.file_creator:
+  my_own_namespace.yandex_cloud_elk.file_creator:
     path: /tmp/test.txt
     content: "Hello, World!"
 '''
@@ -53,6 +53,7 @@ changed:
 from ansible.module_utils.basic import AnsibleModule
 import os
 
+
 def run_module():
     module_args = dict(
         path=dict(type='str', required=True),
@@ -70,7 +71,7 @@ def run_module():
         supports_check_mode=True
     )
 
-file_path = module.params['path']
+    file_path = module.params['path']
     new_content = module.params['content']
 
     if module.check_mode:
@@ -80,19 +81,17 @@ file_path = module.params['path']
             result['changed'] = True
         module.exit_json(**result)
 
-    # Проверяем, существует ли файл и совпадает ли содержимое
     file_exists = os.path.exists(file_path)
     content_matches = False
 
     if file_exists:
         try:
-            with open(file_path, 'r', encoding='utf-8' ) as f:
+            with open(file_path, 'r', encoding='utf-8') as f:
                 existing_content = f.read()
             content_matches = existing_content == new_content
         except Exception:
             pass
 
-    # Определяем, нужно ли менять файл
     if not file_exists or not content_matches:
         result['changed'] = True
         try:
@@ -109,8 +108,10 @@ file_path = module.params['path']
 
     module.exit_json(**result)
 
+
 def main():
     run_module()
+
 
 if __name__ == '__main__':
     main()
